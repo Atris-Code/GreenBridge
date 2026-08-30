@@ -1,0 +1,196 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", "IBM Plex Sans", sans-serif;
+  --font-body: "IBM Plex Sans", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+
+  --color-paper: #f1efe9;
+  --color-paper2: #e9e6dd;
+  --color-ink: #171b18;
+  --color-ink2: #2a302b;
+  --color-pine: #1e4634;
+  --color-pine2: #16352a;
+  --color-moss: #4e8f6e;
+  --color-fern: #7fae92;
+  --color-wire: #4c9c77;
+  --color-signal: #c9503c;
+  --color-wood: #b4885e;
+  --color-sand: #ddd9cf;
+  --color-linefaint: rgba(23, 27, 24, 0.14);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  background-image:
+    linear-gradient(rgba(23, 27, 24, 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 27, 24, 0.028) 1px, transparent 1px);
+  background-size: 56px 56px;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-pine);
+  color: var(--color-paper);
+}
+
+/* ---------- grain overlay ---------- */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  pointer-events: none;
+  z-index: 70;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- scroll reveal ---------- */
+.rv {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.85s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.85s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.rv.on {
+  opacity: 1;
+  transform: none;
+}
+
+/* line-mask reveal for display headlines */
+.mask-line {
+  display: block;
+  overflow: hidden;
+}
+.mask-line > span {
+  display: block;
+  transform: translateY(110%);
+  transition: transform 1s cubic-bezier(0.19, 1, 0.22, 1);
+}
+.rv.on .mask-line > span,
+.mask-line.on > span {
+  transform: translateY(0);
+}
+
+/* ---------- ticker ---------- */
+@keyframes ticker {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker 38s linear infinite;
+}
+.ticker-track:hover {
+  animation-play-state: paused;
+}
+
+/* ---------- pulse dot ---------- */
+@keyframes pulse-dot {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(76, 156, 119, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 9px rgba(76, 156, 119, 0);
+  }
+}
+.pulse-dot {
+  animation: pulse-dot 2.2s ease-out infinite;
+}
+
+/* ---------- slow spin (compass) ---------- */
+@keyframes drift-slow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+.drift-slow {
+  animation: drift-slow 6s ease-in-out infinite;
+}
+
+/* ---------- range slider ---------- */
+input[type="range"].gb-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--color-moss), var(--color-fern));
+  outline: none;
+  cursor: ew-resize;
+}
+input[type="range"].gb-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 2px;
+  background: var(--color-ink);
+  border: 2px solid var(--color-paper);
+  box-shadow: 0 1px 6px rgba(23, 27, 24, 0.4);
+  transform: rotate(45deg);
+  transition: transform 0.15s ease;
+}
+input[type="range"].gb-range::-webkit-slider-thumb:hover {
+  transform: rotate(45deg) scale(1.2);
+}
+input[type="range"].gb-range::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border-radius: 2px;
+  background: var(--color-ink);
+  border: 2px solid var(--color-paper);
+  transform: rotate(45deg);
+}
+
+/* ---------- misc ---------- */
+.blueprint-corners {
+  position: relative;
+}
+.blueprint-corners::before,
+.blueprint-corners::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: var(--color-moss);
+  border-style: solid;
+  opacity: 0.9;
+}
+.blueprint-corners::before {
+  top: -1px;
+  left: -1px;
+  border-width: 2px 0 0 2px;
+}
+.blueprint-corners::after {
+  bottom: -1px;
+  right: -1px;
+  border-width: 0 2px 2px 0;
+}
+
+.hairline {
+  border-color: var(--color-linefaint);
+}
+
+canvas {
+  touch-action: none;
+}
